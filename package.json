@@ -1,0 +1,14 @@
+{
+  "name": "meeranz-order-tracker",
+  "version": "1.0.0",
+  "description": "Order, measurement and delivery tracking for Meeranz Design (T. Nagar, Chennai)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "private": true
+}

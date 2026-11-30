@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110d">
+  <title>Track your order · Meeranz Design</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314110d'/><text x='16' y='23' font-family='Georgia' font-style='italic' font-size='19' fill='%23e59200' text-anchor='middle'>M</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .t-hero { position: relative; background: radial-gradient(circle at 75% 30%, #3a2a10 0%, var(--night) 60%); color: #fff; padding: 28px 20px 110px; overflow: hidden; }
+    .t-hero .in { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+    .t-hero img.logo { width: 170px; margin-bottom: 34px; }
+    .t-hero h1 { color: #fff; font-size: clamp(1.8rem, 5vw, 2.6rem); max-width: 330px; }
+    .t-hero h1 .display { color: var(--amber); }
+    .t-hero p { color: #d8cfc2; max-width: 330px; margin: 0; }
+    .t-hero .models { position: absolute; right: max(0px, calc(50% - 380px)); bottom: 0; height: 100%; display: flex; align-items: flex-end; opacity: .95; }
+    .t-hero .models img { height: 92%; width: auto; margin-left: -60px; filter: drop-shadow(0 16px 24px rgba(0,0,0,.5)); }
+    @media (max-width: 600px) { .t-hero .models { opacity: .35; right: -60px; } }
+    .t-body { max-width: 640px; margin: -80px auto 0; padding: 0 16px 60px; position: relative; z-index: 2; }
+    .big-status { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; margin: 2px 0 4px; }
+    .t-items { display: grid; gap: 10px; margin: 10px 0 18px; }
+    .t-item { display: flex; gap: 12px; align-items: center; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+    .t-item .ph { width: 54px; height: 54px; border-radius: 10px; background: var(--line) center / cover; flex: none; }
+    .foot { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <header class="t-hero">
+    <div class="models"><img src="/img/model-5.webp" alt=""><img src="/img/model-3.webp" alt=""></div>
+    <div class="in">
+      <a href="https://meeranzdesign.in/"><img class="logo" src="/img/logo.svg" alt="Meeranz Design"></a>
+      <h1>Track your <span class="display">outfit</span></h1>
+      <p>See where your bespoke order is: from cutting to your doorstep.</p>
+    </div>
+  </header>
+  <div class="t-body">
+    <form class="card" id="f">
+      <div class="row">
+        <div class="field"><label>Order number</label><input id="o" placeholder="e.g. MZ2611-004" required autocapitalize="characters"></div>
+        <div class="field"><label>Mobile number</label><input id="p" inputmode="tel" placeholder="Number given at the shop" required></div>
+      </div>
+      <button class="btn amber" style="width:100%;padding:13px">Track order</button>
+    </form>
+    <div id="out"></div>
+    <p class="foot">Questions? WhatsApp <a href="https://wa.me/919566009478" target="_blank" rel="noopener">+91 95660 09478</a><br>
+      Fathima Plaza, Pondy Bazaar, T. Nagar, Chennai · 11.00 AM – 08.30 PM</p>
+  </div>
+  <script type="module" src="/track.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs>
+  <filter id="g" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+  </filter>
+  <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".10"/>
+    <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".7" stop-color="#000" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".04"/>
+  </linearGradient><pattern id="h" width="28" height="14" patternUnits="userSpaceOnUse" >
+      <path d="M0,14 L14,0 M-7,7 L7,-7 M7,21 L21,7" stroke="#a9a6a0" stroke-width="2.4"/>
+      <path d="M14,0 L28,14 M7,-7 L21,7 M21,7 L35,21" stroke="#6e6c67" stroke-width="2.4"/></pattern></defs>
+<rect width="400" height="400" fill="#8b8984"/><rect width="400" height="400" fill="url(#h)"/>
+<rect width="400" height="400" filter="url(#g)" style="mix-blend-mode:overlay"/>
+<rect width="400" height="400" filter="url(#g)" opacity=".5"/>
+<rect width="400" height="400" fill="url(#fold)"/>
+</svg>

@@ -1,0 +1,12 @@
+# Shop data: orders, customers, owner password hash, uploaded fabric photos and backups. Never commit.
+data/
+
+# Local tool settings
+.claude/
+
+# Dependencies and OS clutter
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

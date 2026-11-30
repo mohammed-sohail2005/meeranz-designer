@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110d">
+  <title>Meeranz Design · Orders</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314110d'/><text x='16' y='23' font-family='Georgia' font-style='italic' font-size='19' fill='%23e59200' text-anchor='middle'>M</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell hidden" id="shell">
+    <header class="mobile-head">
+      <a href="#/"><img src="/img/logo.svg" alt="Meeranz Design"></a>
+      <button class="icon-btn" data-logout type="button">Log out</button>
+    </header>
+    <aside class="sidebar">
+      <a class="logo" href="#/"><img src="/img/logo.svg" alt="Meeranz Design"></a>
+      <nav class="nav">
+        <a href="#/" data-nav="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Today</a>
+        <a href="#/new" data-nav="new" class="cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New booking</a>
+        <a href="#/orders" data-nav="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Orders</a>
+        <a href="#/fabrics" data-nav="fabrics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12v13H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h12v-4"/><path d="M9 4v13M14 4v13"/></svg>Fabrics</a>
+        <a href="#/prices" data-nav="prices">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><path d="M9 7h.01"/><path d="M8 12h6M8 15h4"/></svg>Prices</a>
+        <a href="/track" target="_blank" rel="noopener" class="ext">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Customer tracking</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="address">Fathima Plaza, Pondy Bazaar<br>T. Nagar, Chennai · 11 AM – 8:30 PM</span>
+        <div><button class="icon-btn" data-logout type="button">Log out</button></div>
+      </div>
+    </aside>
+    <main id="app"></main>
+  </div>
+  <div id="auth"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
