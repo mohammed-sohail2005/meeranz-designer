@@ -1,7 +1,6 @@
 // Owner app for Meeranz Design: bookings, fabrics, measurements, delivery destinations and order status.
 const app = document.getElementById('app');
 const shell = document.getElementById('shell');
-const authEl = document.getElementById('auth');
 let META = null;
 
 // ---------- utilities ----------
@@ -32,7 +31,6 @@ async function api(path, { method = 'GET', body } = {}) {
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
-  if (res.status === 401 && !path.startsWith('/api/auth')) { renderLogin(); throw new Error('Please log in.'); }
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
   return data;
 }
@@ -141,46 +139,6 @@ function messageFor(o, kind) {
 }
 
 const waButton = (o, kind, label) => `<a class="btn wa small" target="_blank" rel="noopener" href="${esc(waUrl(o.customer_phone, messageFor(o, kind)))}">${ICON.wa}${esc(label)}</a>`;
-
-// ---------- auth ----------
-
-async function renderLogin() {
-  shell.classList.add('hidden');
-  const { setup } = await fetch('/api/auth/status').then((r) => r.json());
-  authEl.innerHTML = `<div class="auth">
-    <div class="auth-art">
-      <img class="logo" src="/img/logo.svg" alt="Meeranz Design">
-      <div class="feature"><div class="fig"><span class="ring"></span><img src="/img/meeran.webp" alt="Meeranz Design bandhgala with tiger embroidery"></div></div>
-      <div class="quote">Bespoke suits, sherwanis &amp; Indo-Western — every order tracked to the right door.</div>
-    </div>
-    <div class="auth-form"><div class="inner">
-      <div class="eyebrow">Order desk</div>
-      <h1>${setup ? 'Welcome back' : 'Set up your order desk'}</h1>
-      <p class="muted">${setup ? 'Log in to manage bookings, fabrics and deliveries.' : 'Create the owner password. You will use it to log in on the shop computer and your phone.'}</p>
-      <div id="err"></div>
-      <form id="lf">
-        <div class="field"><label>${setup ? 'Password' : 'New password (at least 6 characters)'}</label><input type="password" id="pw" autocomplete="${setup ? 'current-password' : 'new-password'}" required></div>
-        ${setup ? '' : '<div class="field"><label>Type it again</label><input type="password" id="pw2" autocomplete="new-password" required></div>'}
-        <button class="btn primary" style="width:100%;padding:13px">${setup ? 'Log in' : 'Create password & start'}</button>
-      </form>
-    </div></div>
-  </div>`;
-  document.getElementById('lf').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const pw = document.getElementById('pw').value;
-    const err = document.getElementById('err');
-    if (!setup && pw !== document.getElementById('pw2').value) { err.innerHTML = '<div class="alert error">The two passwords do not match.</div>'; return; }
-    try {
-      await api(setup ? '/api/auth/login' : '/api/auth/setup', { method: 'POST', body: { password: pw } });
-      route();
-    } catch (ex) { err.innerHTML = `<div class="alert error">${esc(ex.message)}</div>`; }
-  });
-}
-
-document.querySelectorAll('[data-logout]').forEach((b) => b.addEventListener('click', async () => {
-  await api('/api/auth/logout', { method: 'POST' });
-  renderLogin();
-}));
 
 // ---------- dashboard ----------
 
@@ -1071,9 +1029,6 @@ async function renderLabel(id) {
 // ---------- router ----------
 
 async function route() {
-  const status = await fetch('/api/auth/status').then((r) => r.json());
-  if (!status.loggedIn) return renderLogin();
-  authEl.innerHTML = '';
   shell.classList.remove('hidden');
   if (!META) META = await api('/api/meta');
   const [path, query = ''] = location.hash.replace(/^#/, '').split('?');
@@ -1094,7 +1049,7 @@ async function route() {
     else if (section === 'label') await renderLabel(parts[1]);
     else app.innerHTML = '<p>Page not found. <a href="#/">Go to dashboard</a></p>';
   } catch (ex) {
-    if (ex.message !== 'Please log in.') app.innerHTML = `<div class="alert error">${esc(ex.message)}</div>`;
+    app.innerHTML = `<div class="alert error">${esc(ex.message)}</div>`;
   }
 }
 

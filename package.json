@@ -8,7 +8,11 @@
     "start": "node server.js"
   },
   "engines": {
-    "node": ">=22.5"
+    "node": ">=20"
   },
-  "private": true
+  "private": true,
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@vercel/blob": "^2.9.0"
+  }
 }

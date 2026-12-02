@@ -12,10 +12,10 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="shell hidden" id="shell">
+  <div class="shell" id="shell">
     <header class="mobile-head">
       <a href="#/"><img src="/img/logo.svg" alt="Meeranz Design"></a>
-      <button class="icon-btn" data-logout type="button">Log out</button>
+      <a class="icon-btn" href="/track" target="_blank" rel="noopener" style="text-decoration:none">Customer tracking ↗</a>
     </header>
     <aside class="sidebar">
       <a class="logo" href="#/"><img src="/img/logo.svg" alt="Meeranz Design"></a>
@@ -35,12 +35,10 @@
       </nav>
       <div class="sidebar-foot">
         <span class="address">Fathima Plaza, Pondy Bazaar<br>T. Nagar, Chennai · 11 AM – 8:30 PM</span>
-        <div><button class="icon-btn" data-logout type="button">Log out</button></div>
       </div>
     </aside>
-    <main id="app"></main>
+    <main id="app"><p class="muted">Loading…</p></main>
   </div>
-  <div id="auth"></div>
   <script type="module" src="/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,4 @@
+# Never upload the local shop database, fabric photos or backups to Vercel.
+data/
+node_modules/
+.claude/

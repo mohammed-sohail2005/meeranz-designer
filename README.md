@@ -37,42 +37,71 @@ later". That never happened, and every outfit was sent to one person's address.
 - **Today dashboard:** needs attention (missing/unconfirmed address, overdue), ready to dispatch (with destination), ready for pickup, due in 3 days.
 - **Search** by name, phone, order number, city or group name.
 - **Printable parcel label** with large order number, receiver and address.
-- Owner password login. The tracking page is public but only shows an order when the order number **and** phone match, and it never shows the street address.
+- **No login:** the owner app opens directly. Keep the web address private (see the warning below).
+  The customer tracking page only shows an order when the order number **and** phone match, and never shows the street address.
 
-## Running it
+## Running it on your computer
 
-Requires **Node.js 22.5 or newer** (it uses Node's built-in SQLite). There is nothing to install.
+Requires **Node.js 20 or newer**. Install the two libraries once, then start the app:
 
 ```powershell
-node server.js
+npm install
 ```
 
-- Owner app: http://localhost:3000. The first visit asks you to create the owner password.
+```powershell
+npm start
+```
+
+- Owner app: http://localhost:3000
 - Customer tracking page: http://localhost:3000/track
 
-All data is kept in the `data` folder: `meeranz.db` holds the orders and `uploads/` holds the fabric photos. **Back up the whole `data` folder regularly.** Set `PORT` or `DATA_DIR` environment variables to change the port or the data folder.
+On your computer, data is kept in the `data` folder: `meeranz.db` holds the orders and `uploads/` holds the fabric photos.
+**Back up the whole `data` folder regularly.** Set `PORT` or `DATA_DIR` environment variables to change the port or the data folder.
 
-You may see an `ExperimentalWarning: SQLite` message when the server starts. It is harmless.
+## Deploying to Vercel
 
-**Forgot the owner password?** Run `node reset-password.js` in this folder. It clears the password and logs everyone out
-(orders, fabrics and prices are kept). The next time the app is opened it asks for a new password.
+Vercel runs the app as on-demand functions and **wipes local files between requests**, so the app can't keep its data in a file there.
+On Vercel it uses two online services instead (both have free tiers):
 
-## Putting it online
+| What | Service | Settings Vercel needs |
+|---|---|---|
+| Orders, customers, fabrics, prices | [Turso](https://turso.tech) (online SQLite) | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` |
+| Fabric photos | Vercel Blob | `BLOB_READ_WRITE_TOKEN` (added automatically when you connect a Blob store) |
 
-On `localhost`, only the shop computer can use it, and the tracking links in WhatsApp messages won't open on customers' phones.
-To let customers track their orders and use the app from the owner's phone, host it on a small server
-(any VPS or a Node host with a persistent disk, e.g. Railway, Render, Fly.io) behind HTTPS. Then link
-`https://<your-domain>/track` from meeranzdesign.in (for example a "Track your order" button).
+Steps:
+
+1. **Create the database.** Sign up at turso.tech, create a database (pick a location near India, e.g. Mumbai), then copy its
+   **Database URL** (starts with `libsql://`) and create an **auth token**.
+2. **Import the project.** In Vercel, click *Add New → Project* and import the GitHub repository `meeranz-designer`.
+   Leave the build settings as they are (`vercel.json` already sets them).
+3. **Add the database settings.** Before deploying, under *Environment Variables* add `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`
+   with the values from step 1. Click *Deploy*.
+4. **Turn on photo storage.** In the project, open *Storage → Create → Blob*, create a store and connect it to this project.
+   Then *Deployments → ⋯ → Redeploy* so the new setting is picked up.
+5. Open `https://<your-project>.vercel.app`. The tables and the 12 sample fabrics are created on the first visit.
+   The customer tracking page is `https://<your-project>.vercel.app/track`.
+
+If `TURSO_DATABASE_URL` is missing the app refuses to start (rather than losing orders), and if Blob isn't connected,
+adding a fabric photo shows a message saying so.
+
+Notes:
+- Vercel's free **Hobby** plan is for non-commercial use; a shop should use the **Pro** plan.
+- Your local `data` folder is **not** uploaded. The online app starts empty. Fabrics and prices need to be added again there.
+- **⚠ There is no login.** Anyone who has the `vercel.app` address can open the owner app and see customers' names, phone numbers
+  and addresses. Don't share the address. Turn on *Settings → Deployment Protection* in Vercel, or add a login back before real customers use it.
 
 ## Files
 
 ```
-server.js          API, login, rules (dispatch / handover checks), static files
-lib/db.js          SQLite schema
-lib/constants.js   Shop details, garment types & measurement fields, statuses
+server.js          Starts the app on your computer (npm start)
+api/index.js       The same app as a Vercel function
+vercel.json        Vercel settings: website from public/, /api/* to the function
+lib/app.js         API and rules (dispatch / handover checks, prices), website files when local
+lib/db.js          Database: local file or Turso, tables and upgrades
+lib/constants.js   Shop details, garments & measurements, fabric metres, stitching prices, statuses
 public/index.html  Owner app shell
-public/app.js      Owner app (dashboard, booking form, orders, labels, WhatsApp)
+public/app.js      Owner app (dashboard, booking form, orders, fabrics, prices, labels, WhatsApp)
 public/track.*     Customer tracking page
 public/styles.css  Styles
-public/img/        Logo and photos from meeranzdesign.in, sample fabric swatches
+public/img/        Logo and photos from meeranzdesign.in, sample fabric swatches, sidebar pattern
 ```
