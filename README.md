@@ -54,6 +54,9 @@ All data is kept in the `data` folder: `meeranz.db` holds the orders and `upload
 
 You may see an `ExperimentalWarning: SQLite` message when the server starts. It is harmless.
 
+**Forgot the owner password?** Run `node reset-password.js` in this folder. It clears the password and logs everyone out
+(orders, fabrics and prices are kept). The next time the app is opened it asks for a new password.
+
 ## Putting it online
 
 On `localhost`, only the shop computer can use it, and the tracking links in WhatsApp messages won't open on customers' phones.
