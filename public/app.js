@@ -31,7 +31,7 @@ async function api(path, { method = 'GET', body } = {}) {
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+  if (!res.ok) throw new Error(data.error || (res.status >= 500 ? `The server failed to start or crashed (error ${res.status}).` : `Request failed (${res.status})`));
   return data;
 }
 
@@ -1030,7 +1030,19 @@ async function renderLabel(id) {
 
 async function route() {
   shell.classList.remove('hidden');
-  if (!META) META = await api('/api/meta');
+  if (!META) {
+    try {
+      META = await api('/api/meta');
+    } catch (ex) {
+      app.innerHTML = `<div class="card" style="max-width:640px">
+        <h2>The app could not reach its server</h2>
+        <div class="alert error">${esc(ex.message)}</div>
+        <p class="small muted">On the Vercel site this usually means the database settings (TURSO_DATABASE_URL / TURSO_AUTH_TOKEN) are missing or wrong.
+          Fix them in Vercel → Settings → Environment Variables and redeploy.</p>
+        <button class="btn primary" onclick="location.reload()">Try again</button></div>`;
+      return;
+    }
+  }
   const [path, query = ''] = location.hash.replace(/^#/, '').split('?');
   const params = new URLSearchParams(query);
   const parts = path.split('/').filter(Boolean);
